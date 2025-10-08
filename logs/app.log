@@ -1,0 +1,23 @@
+{"level":"info","timestamp":"2025-06-05T10:35:07.131+0900","msg":"Starting GRPC Register"}
+{"level":"info","timestamp":"2025-06-05T10:35:07.170+0900","msg":"[grpcRegister] grpc service is registered"}
+{"level":"info","timestamp":"2025-06-05T10:35:07.170+0900","msg":"Starting Setting"}
+{"level":"info","timestamp":"2025-06-05T10:35:07.170+0900","msg":"[settingAppData] Hostname is: DESKTOP-IU3M5BI"}
+{"level":"info","timestamp":"2025-06-05T10:35:07.170+0900","msg":"Starting Configure REST API"}
+{"level":"error","timestamp":"2025-06-05T10:36:00.580+0900","msg":"[collectCpuTempAndFanRPM]: Redfish is nil"}
+{"level":"error","timestamp":"2025-06-05T10:36:00.580+0900","msg":"[collectPowerConsumedWatts]: Redfish is nil"}
+{"level":"error","timestamp":"2025-06-05T10:36:00.616+0900","msg":"[collectGPU]: exec: \"nvidia-smi\": executable file not found in %PATH%"}
+{"level":"info","timestamp":"2025-06-05T13:50:13.211+0900","msg":"Starting GRPC Register"}
+{"level":"info","timestamp":"2025-06-05T13:50:13.263+0900","msg":"[grpcRegister] grpc service is registered"}
+{"level":"info","timestamp":"2025-06-05T13:50:13.263+0900","msg":"Starting Setting"}
+{"level":"info","timestamp":"2025-06-05T13:50:13.264+0900","msg":"[settingAppData] Hostname is: DESKTOP-IU3M5BI"}
+{"level":"info","timestamp":"2025-06-05T13:50:13.264+0900","msg":"Starting Configure REST API"}
+{"level":"info","timestamp":"2025-06-05T15:23:13.412+0900","msg":"Starting GRPC Register"}
+{"level":"info","timestamp":"2025-06-05T15:23:13.490+0900","msg":"[grpcRegister] grpc service is registered"}
+{"level":"info","timestamp":"2025-06-05T15:23:13.490+0900","msg":"Starting Setting"}
+{"level":"info","timestamp":"2025-06-05T15:23:13.490+0900","msg":"[settingAppData] Hostname is: DESKTOP-IU3M5BI"}
+{"level":"info","timestamp":"2025-06-05T15:23:13.490+0900","msg":"Starting Configure REST API"}
+{"level":"info","timestamp":"2025-06-05T15:50:57.231+0900","msg":"Starting GRPC Register"}
+{"level":"info","timestamp":"2025-06-05T15:50:57.292+0900","msg":"[grpcRegister] grpc service is registered"}
+{"level":"info","timestamp":"2025-06-05T15:50:57.292+0900","msg":"Starting Setting"}
+{"level":"info","timestamp":"2025-06-05T15:50:57.293+0900","msg":"[settingAppData] Hostname is: DESKTOP-IU3M5BI"}
+{"level":"info","timestamp":"2025-06-05T15:50:57.293+0900","msg":"Starting Configure REST API"}

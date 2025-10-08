@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package gRPCAccounting;
+
+option go_package = "service/accounting/pb";
+
+service gRPCAccounting {
+  rpc CollectSlurmJobMetrics(stream Request) returns (stream CollectSlurmJobMetricsResponse);
+}
+
+message Request {}
+
+message CollectSlurmJobMetricsResponse{
+  optional bool valid = 1;
+  string message = 2;
+  repeated JobMetrics job_metrics = 3;
+}
+
+message JobMetrics {
+  optional string JobId = 1;
+  CpuUsage cpu_usage = 2;
+  MemoryUsage memory_usage = 3;
+  GpusUtil gpus_util = 4;
+  DiskIO disk_io = 5;
+}
+
+message CpuUsage {
+  optional bool valid = 1;
+  string message = 2;
+  optional double percent = 3;
+}
+
+message MemoryUsage {
+  optional bool valid = 1;
+  string message = 2;
+  optional double percent = 3;
+}
+
+message GpuUtil {
+  optional int32 idx = 1;
+  optional int32 util = 2;
+  optional int32 mem = 3;
+}
+
+message GpusUtil {
+  optional bool valid = 1;
+  string message = 2;
+  repeated GpuUtil list = 3;
+}
+
+
+message DiskIO {
+  optional bool valid = 1;
+  string message = 2;
+  uint64 read_count = 3;
+  uint64 write_count = 4;
+  uint64 read_bytes = 5;
+  uint64 write_bytes = 6;
+  uint64 disk_read_bytes = 7;
+  uint64 disk_write_bytes = 8;
+}
+

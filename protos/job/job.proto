@@ -1,0 +1,233 @@
+syntax = "proto3";
+
+// gRPCCluster 패키지로 묶습니다.
+package gRPCJob;
+
+// Go 언어 패키지 경로를 지정합니다. `service/job/pb` 경로에 생성됩니다.
+option go_package = "service/job/pb";
+
+// gRPCJob 서비스 정의
+service gRPCJob {
+  // JobId에 해당하는 Slurm Sacct 작업 정보를 반환합니다.
+  rpc CollectSlurmSacctJob(CollectSlurmSacctJobRequest) returns (CollectSlurmSacctJobResponse);
+
+  // 최근 5분 또는 10분 내에 종료된 Slurm 작업들의 Sacct 정보를 배열 형태로 반환합니다.
+  rpc CollectSlurmEndJobs(stream Request) returns (stream CollectSlurmEndJobsResponse);
+
+  // 현재 실행 중인 Slurm 작업들의 Sacct 정보를 배열 형태로 반환합니다.
+  rpc CollectSlurmRunningJobs(stream Request) returns (stream CollectSlurmRunningJobsResponse);
+
+  rpc CollectSlurmPendingJobs(stream Request) returns (stream CollectSlurmPendingJobsResponse);
+}
+
+// [Request Type]
+// 빈 요청 메시지로, 특별한 입력 데이터가 필요하지 않은 RPC 호출에 사용됩니다.
+message Request {}
+
+// CollectSlurmSacctJob RPC 호출을 위한 요청 메시지입니다.
+message CollectSlurmSacctJobRequest {
+  // 조회하고자 하는 Slurm 작업의 고유 ID입니다.
+  string jobId = 1;
+}
+
+// CollectSlurmSacctJob RPC 호출에 대한 응답 메시지입니다.
+message CollectSlurmSacctJobResponse {
+  // 요청 처리의 유효성 여부를 나타냅니다. (선택 사항)
+  optional bool valid = 1;
+  // 응답에 대한 추가 메시지 (예: 성공/실패, 에러 메시지 등).
+  string message = 2;
+  // 요청된 Slurm 작업의 상세 Sacct 정보입니다.
+  optional SlurmSacctJob sacct = 3;
+}
+
+// CollectSlurmEndJobs RPC 호출에 대한 응답 메시지입니다.
+message CollectSlurmEndJobsResponse {
+  // 요청 처리의 유효성 여부를 나타냅니다. (선택 사항)
+  optional bool valid = 1;
+  // 응답에 대한 추가 메시지 (예: 성공/실패, 에러 메시지 등).
+  string message = 2;
+  // 종료된 Slurm 작업들의 Sacct 정보 목록입니다.
+  repeated SlurmSacctJob saccts = 3;
+}
+
+// CollectSlurmRunningJobs RPC 호출에 대한 응답 메시지입니다.
+message CollectSlurmRunningJobsResponse {
+  // 요청 처리의 유효성 여부를 나타냅니다. (선택 사항)
+  optional bool valid = 1;
+  // 응답에 대한 추가 메시지 (예: 성공/실패, 에러 메시지 등).
+  string message = 2;
+  // 현재 실행 중인 Slurm 작업들의 Sacct 정보 목록입니다.
+  repeated SlurmSacctJob saccts = 3;
+}
+
+message CollectSlurmPendingJobsResponse {
+  // 요청 처리의 유효성 여부를 나타냅니다. (선택 사항)
+  optional bool valid = 1;
+  // 응답에 대한 추가 메시지 (예: 성공/실패, 에러 메시지 등).
+  string message = 2;
+  // 현재 pending 중인 Slurm 작업들의 Sacct 정보 목록입니다.
+  repeated SlurmSacctJob saccts = 3;
+}
+
+  // SlurmSacctJob은 `sacct --json` 출력에서 단일 작업 엔트리를 나타냅니다.
+message SlurmSacctJob {
+  // 작업과 연관된 계정 이름입니다.
+  string account = 1;
+  // 작업에 할당된 노드의 수입니다. (선택 사항)
+  optional uint32 allocation_nodes = 2;
+
+  // DerivedExitCode는 ExitCode와 동일한 구조를 가집니다.
+  // 작업이 파생된 종료 코드입니다.
+  ExitCode derived_exit_code = 3;
+
+  // 작업의 시간 관련 필드들을 포함합니다.
+  Time time = 4;
+
+  // 작업의 종료 코드입니다.
+  ExitCode exit_code = 5;
+
+  // 작업이 속한 그룹 이름입니다.
+  string group = 6;
+  // Slurm 작업의 고유 ID입니다. (선택 사항)
+  optional uint64 job_id = 7;
+  // 작업의 이름입니다.
+  string name = 8;
+  // 작업이 실행된 노드들의 이름 목록입니다.
+  repeated string nodes = 9;
+  // 작업이 제출된 파티션(큐) 이름입니다.
+  string partition = 10;
+  // 작업에 적용된 QOS(Quality of Service) 이름입니다.
+  string qos = 11;
+
+  // 최신 JSON 구조를 기반으로 한 필수 자원 요청 정보입니다.
+  Required required = 12;
+
+  // 작업이 실행한 스크립트의 경로 또는 내용입니다.
+  string script = 13;
+
+  // 작업의 현재 상태 정보입니다.
+  State state = 14;
+
+  // 작업을 제출할 때 사용된 명령줄입니다.
+  string submit_line = 15;
+
+  // Tres (Trackable RESources)는 작업 수준의 자원 정보를 나타냅니다.
+  // 이는 작업 단계(step) 수준의 tres와는 다릅니다.
+  Tres tres = 16;
+
+  // 작업을 제출한 사용자 이름입니다.
+  string user = 17;
+  // 작업이 실행된 작업 디렉토리 경로입니다.
+  string working_directory = 18;
+}
+
+// ExitCode는 `exit_code` 및 `derived_exit_code` 모두에 사용되는 구조체입니다.
+message ExitCode {
+  // 종료 상태를 나타내는 문자열 (예: "SUCCESS", "FAILURE").
+  string status = 1;
+  // 프로세스의 반환 코드입니다.
+  int32 return_code = 2;
+}
+
+// Time은 재사용될 수 있는 시간 관련 상세 정보를 위한 공통 구조체입니다.
+message Time {
+  // 작업이 실행된 총 경과 시간(초)입니다.
+  uint64 elapsed = 1;
+  // 작업이 종료된 유닉스 타임스탬프(밀리초)입니다.
+  string end = 2;
+  // 작업이 시작된 유닉스 타임스탬프(밀리초)입니다.
+  string start = 3;
+  // 작업이 일시 중단된 총 시간(초)입니다.
+  uint64 suspended = 4;
+  // 시스템이 작업에 사용한 CPU 시간 정보입니다.
+  SystemUserTotalTime system = 5;
+  // 작업의 총 CPU 시간 정보 (시스템 + 사용자)입니다.
+  SystemUserTotalTime total = 6;
+  // 사용자가 작업에 사용한 CPU 시간 정보입니다.
+  SystemUserTotalTime user = 7;
+  // 작업이 실행 자격을 얻은 유닉스 타임스탬프(밀리초)입니다.
+  string  eligible = 8;
+  // 작업이 제출된 유닉스 타임스탬프(밀리초)입니다.
+  string  submission = 9;
+  // 작업에 설정된 시간 제한 정보입니다 (분 단위). (선택 사항)
+  optional TimeLimit limit = 10;
+}
+
+// SystemUserTotalTime은 시스템, 사용자 및 총 시간 세부 정보를 나타냅니다.
+message SystemUserTotalTime {
+  // 총 시간(초)입니다. (선택 사항)
+  optional uint64 seconds = 1;
+  // 총 시간 중 마이크로초 부분입니다. (선택 사항)
+  optional uint64 microseconds = 2;
+}
+
+// TimeLimit은 Time 필드 내의 `limit` 구조체입니다.
+message TimeLimit {
+  // 시간 제한이 설정되었는지 여부입니다. (선택 사항)
+  optional bool set = 1;
+  // 시간 제한이 무한대인지 여부입니다. (선택 사항)
+  optional bool infinite = 2;
+  // 시간 제한 값(분)입니다. (선택 사항)
+  optional int32 number = 3; // Minutes
+}
+
+// Required는 새로운 JSON 구조를 기반으로 한 필수 자원 요청 구조체입니다.
+message Required {
+  // 작업에 필요한 CPU 코어 수입니다. (선택 사항)
+  optional uint32 cpus = 1;
+  // 작업에 필요한 메모리 양(바이트)입니다.
+  uint64 memory = 2;
+  // CPU당 필요한 메모리 정보입니다.
+  MemoryPerCpu memory_per_cpu = 3;
+  // 노드당 필요한 메모리 정보입니다.
+  MemoryPerNode memory_per_node = 4;
+}
+
+// MemoryPerCpu는 CPU당 요청된 메모리에 대한 구조체입니다.
+message MemoryPerCpu {
+  // CPU당 메모리 제한이 설정되었는지 여부입니다. (선택 사항)
+  optional bool set = 1;
+  // CPU당 메모리 제한이 무한대인지 여부입니다. (선택 사항)
+  optional bool infinite = 2;
+  // CPU당 요청된 메모리 양(바이트)입니다. (선택 사항)
+  optional uint64 number = 3;
+}
+
+// MemoryPerNode는 노드당 요청된 메모리에 대한 구조체입니다.
+message MemoryPerNode {
+  // 노드당 메모리 제한이 설정되었는지 여부입니다. (선택 사항)
+  optional bool set = 1;
+  // 노드당 메모리 제한이 무한대인지 여부입니다. (선택 사항)
+  optional bool infinite = 2;
+  // 노드당 요청된 메모리 양(바이트)입니다. (선택 사항)
+  optional uint64 number = 3;
+}
+
+// State는 작업의 상태를 나타내는 구조체입니다.
+message State {
+  // 작업의 현재 상태 (예: "COMPLETED", "RUNNING", "PENDING").
+  string current = 1;
+  // 현재 상태의 이유 (예: "None", "Resources").
+  string reason = 2;
+}
+
+// Tres (Job-level)는 작업 수준의 TRES 정보를 나타냅니다.
+// `consumed_energy` 및 `usage`는 이 JSON에서 직접 포함되지 않습니다.
+message Tres {
+  // 작업에 할당된 자원(TRES) 목록입니다.
+  repeated TresItem allocated = 1;
+  // 작업이 요청한 자원(TRES) 목록입니다.
+  repeated TresItem requested = 2;
+}
+
+// TresItem은 단일 TRES 엔트리(CPU, Memory, GRES 등)를 나타냅니다.
+message TresItem {
+  // 자원의 유형 (예: "cpu", "mem", "gres").
+  string type = 1;
+  // 자원의 이름 (예: "cpu", "mem", "gpu").
+  string name = 2;
+  // 자원의 고유 ID입니다.
+  int32 id = 3;
+  // 자원의 개수 또는 양입니다. ('energy' 또는 'billing'의 경우 음수일 수 있습니다)
+  int32  count = 4;
+}

@@ -1,0 +1,11 @@
+{"level":"error","timestamp":"2025-06-30T16:18:36.588+0900","msg":"[slurm command error]: exec: \"/usr/local/bin/scontrol\": executable file not found in %PATH%"}
+{"level":"error","timestamp":"2025-06-30T16:18:38.913+0900","msg":"[slurm command error]: exec: \"/usr/local/bin/scontrol\": executable file not found in %PATH%"}
+{"level":"error","timestamp":"2025-06-30T16:18:39.058+0900","msg":"[slurm command error]: exec: \"/usr/local/bin/scontrol\": executable file not found in %PATH%"}
+{"level":"error","timestamp":"2025-06-30T16:18:39.337+0900","msg":"[slurm command error]: exec: \"/usr/local/bin/scontrol\": executable file not found in %PATH%"}
+{"level":"error","timestamp":"2025-06-30T16:18:39.522+0900","msg":"[slurm command error]: exec: \"/usr/local/bin/scontrol\": executable file not found in %PATH%"}
+{"level":"error","timestamp":"2025-06-30T16:18:39.661+0900","msg":"[slurm command error]: exec: \"/usr/local/bin/scontrol\": executable file not found in %PATH%"}
+{"level":"error","timestamp":"2025-06-30T16:18:39.987+0900","msg":"[slurm command error]: exec: \"/usr/local/bin/scontrol\": executable file not found in %PATH%"}
+{"level":"error","timestamp":"2025-06-30T16:18:40.132+0900","msg":"[slurm command error]: exec: \"/usr/local/bin/scontrol\": executable file not found in %PATH%"}
+{"level":"error","timestamp":"2025-06-30T16:18:40.856+0900","msg":"[slurm command error]: exec: \"/usr/local/bin/scontrol\": executable file not found in %PATH%"}
+{"level":"error","timestamp":"2025-06-30T16:18:41.129+0900","msg":"[slurm command error]: exec: \"/usr/local/bin/scontrol\": executable file not found in %PATH%"}
+{"level":"error","timestamp":"2025-06-30T16:18:41.383+0900","msg":"[slurm command error]: exec: \"/usr/local/bin/scontrol\": executable file not found in %PATH%"}
