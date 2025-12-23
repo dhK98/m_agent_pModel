@@ -1,7 +1,7 @@
 # Agent
 
 ## 개요
-- 서버 데이터 수집용 Agent
+- 서버 데이터 수집용 Agent (gRPC 통신)
 
 ## 주요 수집 데이터
 ### 초기화 데이터(proto 파일)
@@ -57,3 +57,4 @@ message CollectNMetricResponse {
 - 모든 데이터는 호출될 수 있으나, gRPC proto 하위 필드 Valid로 유효성 구분
 - Agenet에서 redfish 데이터 수신시, 유효성 검사 진행 후 status Code로 응답, 요청자가 응답을 받은 경우 statusCode로 응답값 확인 필요
 - 초기화 데이터는 Unary, 메트릭 데이터는 Stream을 통해 Backend와 통신
+
